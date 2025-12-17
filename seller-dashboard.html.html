@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แดชบอร์ดผู้ขาย - FoodHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .seller-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .seller-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .seller-header h1 {
+            color: var(--primary-color);
+            font-size: 36px;
+        }
+        
+        .seller-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .seller-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .seller-card h2 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .seller-btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .seller-btn-primary:hover {
+            background-color: #ff5252;
+        }
+        
+        .seller-menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .seller-menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .seller-menu-item h4 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .seller-menu-item p {
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .remove-menu-item {
+            background-color: #ffcccc;
+            color: #ff3333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .back-to-home {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .seller-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .seller-container {
+                padding: 10px;
+            }
+            
+            .seller-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="seller-container">
+        <div class="seller-header">
+            <h1><i class="fas fa-store"></i> แดชบอร์ดผู้ขาย</h1>
+            <p>จัดการร้านค้าและเมนูอาหารของคุณ</p>
+        </div>
+        
+        <div class="seller-sections">
+            <div class="seller-card">
+                <h2>ข้อมูลร้านค้า</h2>
+                <div class="form-group">
+                    <label for="shopName">ชื่อร้านค้า</label>
+                    <input type="text" id="shopName" placeholder="กรุณากรอกชื่อร้านค้า">
+                </div>
+                <div class="form-group">
+                    <label for="shopDescription">คำอธิบายร้านค้า</label>
+                    <textarea id="shopDescription" placeholder="กรุณากรอกคำอธิบายร้านค้า"></textarea>
+                </div>
+                <button id="saveShopInfo" class="seller-btn-primary">บันทึกข้อมูลร้านค้า</button>
+            </div>
+            
+            <div class="seller-card">
+                <h2>จัดการเมนูอาหาร</h2>
+                
+                <div class="form-group">
+                    <label for="itemName">ชื่อเมนู</label>
+                    <input type="text" id="itemName" placeholder="กรุณากรอกชื่อเมนู">
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemDescription">คำอธิบาย</label>
+                    <textarea id="itemDescription" placeholder="กรุณากรอกคำอธิบายเมนู"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemPrice">ราคา (บาท)</label>
+                    <input type="number" id="itemPrice" placeholder="กรุณากรอกราคา" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemCategory">ประเภทอาหาร</label>
+                    <select id="itemCategory">
+                        <option value="fastFood">อาหารจานด่วน</option>
+                        <option value="thaiFood">อาหารไทย</option>
+                        <option value="westernFood">อาหารตะวันตก</option>
+                        <option value="dessert">ของหวาน</option>
+                        <option value="drinks">เครื่องดื่ม</option>
+                    </select>
+                </div>
+                
+                <button id="addMenuItem" class="seller-btn-primary">เพิ่มเมนูอาหาร</button>
+                
+                <h3 style="margin-top: 30px;">เมนูอาหารทั้งหมด</h3>
+                <div id="sellerMenuList"></div>
+            </div>
+        </div>
+        
+        <a href="index.html" class="back-to-home"><i class="fas fa-arrow-left"></i> กลับไปยังหน้าหลัก</a>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

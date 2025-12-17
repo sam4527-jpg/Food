@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub - สั่งอาหารออนไลน์</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="th">ไทย</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="lo">ລາວ</button>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1 class="restaurant-name" data-i18n="restaurantName">ร้านอาหาร FoodHub</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link" data-i18n="home">หน้าแรก</a>
+                    <a href="#menu" class="nav-link" data-i18n="menu">เมนูอาหาร</a>
+                    <a href="#categories" class="nav-link" data-i18n="categories">ประเภท</a>
+                    <a href="#about" class="nav-link" data-i18n="about">เกี่ยวกับ</a>
+                    <a href="#cart" class="nav-link cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="seller-dashboard.html" class="nav-link seller-btn" data-i18n="sellerDashboard">สำหรับผู้ขาย</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2 data-i18n="heroTitle">สั่งอาหารออนไลน์ได้ง่ายๆ</h2>
+                <p data-i18n="heroSubtitle">เลือกร้านอาหารยอดนิยม สั่งอาหารอร่อยได้ถึงบ้าน พร้อมบริการจัดส่งรวดเร็ว</p>
+                <button class="order-btn" data-i18n="orderNow">สั่งเลยตอนนี้</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="อาหารหลากหลาย">
+            </div>
+        </section>
+
+        <section id="categories" class="categories-section">
+            <h2 class="section-title" data-i18n="foodCategories">ประเภทอาหาร</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-hamburger"></i>
+                    <h3 data-i18n="fastFood">อาหารจานด่วน</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-utensil-spoon"></i>
+                    <h3 data-i18n="thaiFood">อาหารไทย</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-pizza-slice"></i>
+                    <h3 data-i18n="westernFood">อาหารตะวันตก</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-ice-cream"></i>
+                    <h3 data-i18n="dessert">ของหวาน</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    <h3 data-i18n="drinks">เครื่องดื่ม</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section">
+            <h2 class="section-title" data-i18n="menuTitle">เมนูอาหารแนะนำ</h2>
+            <div class="menu-filter">
+                <button class="filter-btn active" data-category="all" data-i18n="all">ทั้งหมด</button>
+                <button class="filter-btn" data-category="fastFood" data-i18n="fastFood">อาหารจานด่วน</button>
+                <button class="filter-btn" data-category="thaiFood" data-i18n="thaiFood">อาหารไทย</button>
+                <button class="filter-btn" data-category="dessert" data-i18n="dessert">ของหวาน</button>
+            </div>
+            <div class="menu-grid" id="menuItems"></div>
+        </section>
+
+        <div id="cartModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="yourCart">ตะกร้าสินค้าของคุณ</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems" class="cart-items">
+                        <p class="empty-cart" data-i18n="emptyCart">ตะกร้าของคุณว่างเปล่า</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span data-i18n="subtotal">รวมยอด</span>
+                            <span id="subtotal">0.00</span> <span data-i18n="currency">บาท</span>
+                        </div>
+                        <div class="summary-row">
+                            <span data-i18n="deliveryFee">ค่าจัดส่ง</span>
+                            <span id="deliveryFee">25.00</span> <span data-i18n="currency">บาท</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span data-i18n="total">ยอดรวมทั้งหมด</span>
+                            <span id="totalAmount">25.00</span> <span data-i18n="currency">บาท</span>
+                        </div>
+                        <button id="checkoutBtn" class="checkout-btn" data-i18n="checkout">สั่งอาหาร</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-i18n="restaurantName">FoodHub</h3>
+                <p data-i18n="footerDescription">แพลตฟอร์มสั่งอาหารออนไลน์ที่ช่วยให้คุณสั่งอาหารได้ง่าย สะดวก และรวดเร็ว</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="contact">ติดต่อเรา</h3>
+                <p><i class="fas fa-phone"></i> 02-123-4567</p>
+                <p><i class="fas fa-envelope"></i> contact@foodhub.com</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="followUs">ติดตามเรา</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-line"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 FoodHub. <span data-i18n="allRightsReserved">สงวนลิขสิทธิ์</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
